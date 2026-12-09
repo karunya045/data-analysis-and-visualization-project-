@@ -73,7 +73,7 @@ export default async function about(root, { meta }) {
         'Place positions are approximate. Landmarks are within about 1 km; others within a few km.',
         'Foreign visitors are under 0.5% of visits, so their percentage changes swing widely.',
         'Correlations, such as visits against hotel occupancy, show association and not cause.',
-        'Photos appear when files are added to public/images/places. Until then each place shows an illustrated card.'])
+        'All 43 destinations have photographs. Photo credits list the photographers, original files and licences.'])
     })));
 
   root.append(h('div', { class: 'grid' },
@@ -85,6 +85,7 @@ export default async function about(root, { meta }) {
         h('dt', {}, 'Charts'), h('dd', {}, 'D3 v7, bundled locally'),
         h('dt', {}, 'Maps'), h('dd', {}, 'Geoapify map tiles and routing'),
         h('dt', {}, 'Map data'), h('dd', {}, '© OpenStreetMap contributors'),
+        h('dt', {}, 'Photos'), h('dd', {}, h('a', { href: 'https://github.com/karunya045/data-analysis-and-visualization-project-/blob/master/public/images/places/CREDITS.md' }, 'Photo credits and licences')),
         h('dt', {}, 'Fonts'), h('dd', {}, 'Poppins and Inter'))
     }),
     simpleCard({
