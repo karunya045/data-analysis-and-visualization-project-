@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-10-18T10:11:35.829Z",
+  "sourceOfTruth": "telangana_tourism_2024_2025.csv",
+  "checks": [
+    {
+      "id": "rows",
+      "title": "District file is complete",
+      "status": "pass",
+      "detail": "288 rows = 12 districts x 24 months. No missing values, no duplicate district-months, and domestic + foreign equals total on every row."
+    },
+    {
+      "id": "monthly",
+      "title": "District rows add up to the monthly file",
+      "status": "pass",
+      "detail": "Compared 24 months. Largest difference: 0 visits, 0 lakhs."
+    },
+    {
+      "id": "totals",
+      "title": "Yearly TOTAL rows match their months",
+      "status": "pass",
+      "detail": "The monthly file stores a TOTAL row under each year. Those rows are excluded from every calculation here so nothing is counted twice."
+    },
+    {
+      "id": "places",
+      "title": "Place comparison file uses a different scale",
+      "status": "warn",
+      "detail": "Its district footfall is 1.87x to 1.90x the district file (55,662,925 vs 29,521,967 in total). The district ranking is identical. This site uses the district file because it reconciles exactly with the monthly file, and uses the place file only for category wording."
+    }
+  ],
+  "placeFileScale": {
+    "min": 1.87,
+    "max": 1.9
+  }
+}
