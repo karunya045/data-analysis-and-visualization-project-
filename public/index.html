@@ -25,6 +25,7 @@
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sidebar-foot">
+        <button id="warp-replay" class="warp-replay" type="button" aria-label="Replay intro" title="Replay intro"><span aria-hidden="true">↻</span><span>Replay intro</span></button>
         <button class="collapse-btn" id="collapse" type="button" aria-label="Collapse sidebar" aria-pressed="false"></button>
         <p class="tagline">Real data. Real places.</p>
       </div>
@@ -44,6 +45,15 @@
       </footer>
     </div>
   </div>
+
+  <dialog id="warp-intro" aria-labelledby="warp-title" aria-describedby="warp-subtitle" aria-hidden="true">
+    <div class="warp-copy">
+      <h1 id="warp-title">Explore Telangana Tourism Through Data</h1>
+      <p id="warp-subtitle">Discover the places and visitor trends behind the numbers.</p>
+      <button type="button">Enter the dashboard</button>
+      <a href="#view">Skip</a>
+    </div>
+  </dialog>
 
   <div class="tooltip" id="tooltip" role="presentation"></div>
   <div id="modal-root"></div>

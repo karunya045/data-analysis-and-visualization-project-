@@ -473,3 +473,34 @@ table.data td.text, table.data th.text { text-align: left; white-space: normal; 
   .table-wrap { overflow: visible; border: 0; }
   table.data thead th { position: static; }
 }
+
+/* Hyperspace intro */
+#warp-intro, .warp-route {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  box-sizing: border-box; padding: 0; margin: 0; border: 0;
+  background: #072e26; color: #fff; overflow: hidden;
+}
+#warp-intro[open] { display: grid; place-items: center; }
+#warp-intro::backdrop { background: transparent; }
+body:has(#warp-intro[open]) { overflow: hidden; }
+#warp-intro canvas, .warp-route canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.warp-copy {
+  position: relative; width: min(42rem, 100%); padding: clamp(1rem, 4vw, 3rem);
+  box-sizing: border-box; text-align: center; color: white;
+  background: radial-gradient(ellipse at center, #072e26 12%, #072e26ee 46%, #072e2690 62%, transparent 75%);
+}
+.warp-copy h1 { font: 700 clamp(2rem, 5vw, 4.2rem)/1.07 Poppins, sans-serif; color: white; margin: 0; text-wrap: balance; }
+.warp-copy p { margin: 1.1rem auto 1.75rem; font: 500 1rem/1.5 Inter, sans-serif; color: #fff; }
+.warp-copy button { border: 0; border-radius: 2rem; padding: .85rem 1.5rem; font-weight: 700; background: #ffc171; color: #072e26; }
+.warp-copy a { display: block; width: fit-content; margin: .65rem auto 0; padding: .55rem; color: white; text-decoration: underline; }
+.warp-copy :focus-visible, .warp-replay:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+#warp-intro { transition: opacity 280ms ease-out; }
+#warp-intro.warp-glow::after { content: ''; position: absolute; inset: 0; background: #ffffff14; pointer-events: none; }
+.warp-route { z-index: 9999; pointer-events: none; opacity: .78; transition: opacity 240ms ease-out; }
+#warp-intro.warp-leaving, .warp-route.warp-leaving { opacity: 0; }
+.warp-replay { display: inline-flex; align-items: center; gap: .35em; padding: .4em; color: white; background: transparent; border: 0; font: inherit; font-size: .8rem; }
+.app.collapsed .warp-replay span:last-child { display: none; }
+.app.collapsed .sidebar-foot:has(.warp-replay) { flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) {
+  .warp-replay, #warp-intro[open], .warp-route { display: none; }
+}
