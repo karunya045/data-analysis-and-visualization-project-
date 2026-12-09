@@ -132,6 +132,15 @@ const server = http.createServer((req, res) => {
     return res.end('Bad request');
   }
 
+  const geoapifyKey = process.env.GEOAPIFY_API_KEY;
+  if (pathname === '/js/config.js' && geoapifyKey) {
+    res.writeHead(200, {
+      'Content-Type': MIME['.js'],
+      'Cache-Control': 'no-store'
+    });
+    return res.end(`const GEOAPIFY_API_KEY = ${JSON.stringify(geoapifyKey)};\n`);
+  }
+
   if (pathname.startsWith('/api/')) {
     return handleApi(req, res, pathname);
   }
