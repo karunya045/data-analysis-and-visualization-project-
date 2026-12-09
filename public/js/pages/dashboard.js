@@ -1,6 +1,6 @@
 import { h, icon, api, getMeta, getConfig, fmt, scopeLabel, legend, chartCard, simpleCard, dataTable, whenSized, yearColor, SERIES, THEME_COLOR, CAT_COLOR, COLORS } from '../util.js';
 import { lineChart, barChart, sparkline } from '../charts.js';
-import { heroSVG, placeArt } from '../art.js';
+import { placeArt } from '../art.js';
 import { TileMap, mapControls, attribution, categoryLegend } from '../map.js';
 import { kpi, catBadge, directionsURL, insightCard, placeModal } from '../shared.js';
 
@@ -17,13 +17,13 @@ export default async function dashboard(root) {
   root.append(h('section', { class: 'hero' },
     h('div', { class: 'hero-copy' },
       h('span', { class: 'hero-scope' }, icon('pin', 15), scopeLabel(meta)),
-      h('h1', {}, 'Explore Telangana Tourism Through Data'),
-      h('p', {}, 'Visitor counts show when tourists come, where they go and what draws them. Paired with an interactive map, they turn twelve districts and forty-three destinations into something you can compare and explore. Use the filters above to change the year or region.'),
+      h('h1', {}, 'Telangana, through data.'),
+      h('p', {}, 'Explore visitor trends across 12 districts and discover 43 destinations on the map.'),
       h('div', { class: 'hero-actions' },
         h('a', { class: 'btn btn-primary', href: '#/map' }, icon('map', 18), 'Open the map'),
         h('a', { class: 'btn btn-ghost', href: '#/districts' }, icon('districts', 18), 'Browse districts'),
         h('a', { class: 'btn btn-ghost', href: '#/trends' }, icon('trend', 18), 'See the trends'))),
-    h('div', { class: 'hero-art', html: heroSVG() })));
+    h('figure', { class: 'hero-art' }, h('img', { src: '/images/places/ramappa-temple.jpg', alt: 'Carved stone pillars of Ramappa Temple', fetchpriority: 'high' }), h('figcaption', {}, 'Ramappa Temple · Mulugu'))));
 
   /* KPI cards */
   root.append(h('div', { class: 'kpis' },

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Telangana Tourism Analytics</title>
   <meta name="description" content="Telangana tourism data analysis and interactive dashboard: visitor trends, districts, destinations and a Geoapify map.">
-  <meta name="theme-color" content="#0b4f43">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4f43'/%3E%3Cpath d='M8 25V15a8 8 0 0 1 16 0v10h-4v-9a4 4 0 0 0-8 0v9z' fill='%23f2b45a'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#245bca">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245bca'/%3E%3Cpath d='M8 25V15a8 8 0 0 1 16 0v10h-4v-9a4 4 0 0 0-8 0v9z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -25,9 +25,7 @@
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sidebar-foot">
-        <button id="warp-replay" class="warp-replay" type="button" aria-label="Replay intro" title="Replay intro"><span aria-hidden="true">↻</span><span>Replay intro</span></button>
         <button class="collapse-btn" id="collapse" type="button" aria-label="Collapse sidebar" aria-pressed="false"></button>
-        <p class="tagline">Real data. Real places.</p>
       </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
@@ -45,15 +43,6 @@
       </footer>
     </div>
   </div>
-
-  <dialog id="warp-intro" aria-labelledby="warp-title" aria-describedby="warp-subtitle" aria-hidden="true">
-    <div class="warp-copy">
-      <h1 id="warp-title">Explore Telangana Tourism Through Data</h1>
-      <p id="warp-subtitle">Discover the places and visitor trends behind the numbers.</p>
-      <button type="button">Enter the dashboard</button>
-      <a href="#view">Skip</a>
-    </div>
-  </dialog>
 
   <div class="tooltip" id="tooltip" role="presentation"></div>
   <div id="modal-root"></div>

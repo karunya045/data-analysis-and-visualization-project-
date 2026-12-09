@@ -1,6 +1,5 @@
 /* App shell: sidebar navigation, global filters and a small hash router. */
 import { h, $, icon, state, setFilter, onFilter, getMeta, api, errorBox, skeleton } from './util.js';
-import { initWarp } from './warp.js';
 import { tip } from './charts.js';
 
 const ROUTES = [
@@ -116,4 +115,3 @@ async function boot() {
   render();
 }
 boot();
-initWarp();
